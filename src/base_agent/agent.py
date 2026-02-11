@@ -20,6 +20,8 @@ from .settings import (
     DEFAULT_TEMPERATURE,
     DEFAULT_THINKING_BUDGET_TOKENS,
     DEFAULT_MAX_OUTPUT_TOKENS,
+    DEFAULT_TOP_P,
+    DEFAULT_TOP_K,
     THINKING_ENABLED,
     INCLUDE_TOOL_LOGS,
     SIMULATE,
@@ -72,6 +74,8 @@ class ClaudeMCPAgent:
         max_output_tokens: int = DEFAULT_MAX_OUTPUT_TOKENS,
         system_prompt: Optional[str] = DEFAULT_SYSTEM_PROMPT,
         temperature: float = DEFAULT_TEMPERATURE,
+        top_p: Optional[float] = DEFAULT_TOP_P,
+        top_k: Optional[int] = DEFAULT_TOP_K,
         thinking_enabled: bool = THINKING_ENABLED,
         thinking_budget_tokens: Optional[int] = DEFAULT_THINKING_BUDGET_TOKENS,
         simulate: bool = SIMULATE,
@@ -86,6 +90,8 @@ class ClaudeMCPAgent:
         self.max_output_tokens = max_output_tokens
         self.system_prompt = system_prompt or ""
         self.temperature = temperature
+        self.top_p = top_p
+        self.top_k = top_k
         self.thinking_enabled = thinking_enabled
         self.thinking_budget_tokens = thinking_budget_tokens
         self.simulate = simulate
@@ -233,6 +239,10 @@ class ClaudeMCPAgent:
                 temperature=self.temperature,
                 messages=conversation,
             )
+            if self.top_p is not None:
+                request_kwargs["top_p"] = self.top_p
+            if self.top_k is not None:
+                request_kwargs["top_k"] = self.top_k
             if system_content is not None:
                 request_kwargs["system"] = system_content
             if self.thinking_enabled and self.thinking_budget_tokens:
@@ -248,6 +258,8 @@ class ClaudeMCPAgent:
                 "tools": tools,
                 "max_tokens": self.max_output_tokens,
                 "temperature": self.temperature,
+                "top_p": self.top_p,
+                "top_k": self.top_k,
                 "thinking": request_kwargs.get("thinking"),
             }
             logger.info(
@@ -499,6 +511,8 @@ class ClaudeMCPAgent:
             model_info = {
                 "model": self.model,
                 "temperature": self.temperature,
+                "top_p": self.top_p,
+                "top_k": self.top_k,
                 "max_output_tokens": self.max_output_tokens,
                 "thinking_enabled": self.thinking_enabled,
                 "thinking_budget_tokens": self.thinking_budget_tokens,

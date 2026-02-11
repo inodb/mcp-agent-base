@@ -12,6 +12,12 @@ MCP_SERVER_URL = os.getenv("MCP_SERVER_URL")
 DEFAULT_MODEL = os.getenv("DEFAULT_MODEL")
 DEFAULT_TEMPERATURE = float(os.getenv("DEFAULT_TEMPERATURE", "0.0"))
 DEFAULT_MAX_OUTPUT_TOKENS = int(os.getenv("DEFAULT_MAX_OUTPUT_TOKENS", "1024"))
+
+# Sampling parameters (None = not sent, use API defaults).
+_top_p_raw = os.getenv("DEFAULT_TOP_P")
+DEFAULT_TOP_P: float | None = float(_top_p_raw) if _top_p_raw is not None else None
+_top_k_raw = os.getenv("DEFAULT_TOP_K")
+DEFAULT_TOP_K: int | None = int(_top_k_raw) if _top_k_raw is not None else None
 INCLUDE_TOOL_LOGS = os.getenv("INCLUDE_TOOL_LOGS", "true").lower() in {"1", "true", "yes", "on"}
 SIMULATE = os.getenv("SIMULATE", "false").lower() in {"1", "true", "yes", "on"}
 MOCK_EMPTY_MCP = os.getenv("MOCK_EMPTY_MCP", "false").lower() in {"1", "true", "yes", "on"}
